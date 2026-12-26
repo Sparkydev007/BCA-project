@@ -1,0 +1,153 @@
+/* Real-time Password Strength Checker client logic.
+ * Never persists passwords in localStorage, sessionStorage, or cookies.
+ */
+(function () {
+  "use strict";
+
+  const form = document.getElementById("passwordForm");
+  const input = document.getElementById("passwordInput");
+  const toggleBtn = document.getElementById("togglePasswordBtn");
+  const resetBtn = document.getElementById("resetPasswordBtn");
+  const strengthBadge = document.getElementById("strengthBadge");
+  const scoreText = document.getElementById("scoreText");
+  const progressFill = document.getElementById("progressFill");
+  const progressTrack = document.getElementById("progressTrack");
+  const lengthText = document.getElementById("lengthText");
+  const entropyText = document.getElementById("entropyText");
+  const checklist = document.getElementById("passwordChecklist");
+  const issuesList = document.getElementById("issuesList");
+  const suggestionsList = document.getElementById("suggestionsList");
+  const limitationNote = document.getElementById("passwordLimitation");
+  const errorBox = document.getElementById("passwordError");
+
+  if (!form || !input) return;
+
+  let debounceTimer = null;
+
+  function setError(message) {
+    if (!message) {
+      errorBox.classList.add("hidden");
+      errorBox.textContent = "";
+      return;
+    }
+    errorBox.textContent = message;
+    errorBox.classList.remove("hidden");
+  }
+
+  function renderList(el, items, emptyText) {
+    el.innerHTML = "";
+    const list = Array.isArray(items) && items.length > 0 ? items : [emptyText];
+    list.forEach(function (text) {
+      const li = document.createElement("li");
+      li.textContent = text;
+      el.appendChild(li);
+    });
+  }
+
+  function updateUI(data) {
+    const score = Number(data.score || 0);
+    const strength = data.strength || "Weak";
+
+    scoreText.textContent = score + " / 100";
+    lengthText.textContent = String(data.length || 0);
+    entropyText.textContent = Number(data.entropy_bits || 0).toFixed(1);
+    progressFill.style.width = score + "%";
+    progressTrack.setAttribute("aria-valuenow", String(score));
+
+    strengthBadge.className = "status-badge";
+    if (data.length === 0) {
+      strengthBadge.textContent = "Awaiting Input";
+      strengthBadge.classList.add("neutral");
+      progressFill.style.backgroundColor = "#38bdf8";
+    } else if (strength === "Strong") {
+      strengthBadge.textContent = "Strong";
+      strengthBadge.classList.add("safe");
+      progressFill.style.backgroundColor = "#10b981";
+    } else if (strength === "Medium") {
+      strengthBadge.textContent = "Medium";
+      strengthBadge.classList.add("warn");
+      progressFill.style.backgroundColor = "#f59e0b";
+    } else {
+      strengthBadge.textContent = "Weak";
+      strengthBadge.classList.add("danger");
+      progressFill.style.backgroundColor = "#ef4444";
+    }
+
+    const checks = data.checks || {};
+    checklist.querySelectorAll("li[data-check]").forEach(function (item) {
+      const key = item.getAttribute("data-check");
+      item.classList.remove("passed", "failed");
+      if (data.length > 0) {
+        item.classList.add(checks[key] ? "passed" : "failed");
+      }
+    });
+
+    renderList(issuesList, data.issues, "No common weak patterns detected.");
+    renderList(suggestionsList, data.suggestions, "Keep using unique passwords and enable MFA.");
+
+    if (data.limitation_note) {
+      limitationNote.textContent = data.limitation_note;
+    }
+  }
+
+  async function checkPassword() {
+    setError("");
+    const value = input.value;
+
+    try {
+      const response = await fetch("/api/check-password", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-CSRFToken": window.CyberShield.getCsrfToken()
+        },
+        body: JSON.stringify({ password: value })
+      });
+
+      const payload = await response.json();
+      if (!response.ok) {
+        setError(payload.error || "Unable to analyze password right now.");
+        return;
+      }
+      updateUI(payload);
+    } catch (_err) {
+      setError("Network error while communicating with the local analysis server.");
+    }
+  }
+
+  function resetAll() {
+    input.value = "";
+    input.type = "password";
+    toggleBtn.textContent = "Show";
+    toggleBtn.setAttribute("aria-label", "Show password");
+    setError("");
+    updateUI({
+      score: 0,
+      strength: "Weak",
+      entropy_bits: 0,
+      length: 0,
+      checks: {},
+      issues: ["Start typing to check for weak patterns."],
+      suggestions: ["Combine unrelated words or mix character types to raise entropy."]
+    });
+  }
+
+  input.addEventListener("input", function () {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(checkPassword, 120);
+  });
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    checkPassword();
+  });
+
+  toggleBtn.addEventListener("click", function () {
+    const showing = input.type === "text";
+    input.type = showing ? "password" : "text";
+    toggleBtn.textContent = showing ? "Show" : "Hide";
+    toggleBtn.setAttribute("aria-label", showing ? "Show password" : "Hide password");
+  });
+
+  resetBtn.addEventListener("click", resetAll);
+})();

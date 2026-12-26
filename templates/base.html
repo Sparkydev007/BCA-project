@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <title>{% block title %}CyberShield — Password &amp; Phishing Security Toolkit{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Primary navigation">
+      <a class="brand" href="{{ url_for('main.index') }}">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </span>
+        <span class="brand-text">Cyber<span>Shield</span></span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="{{ url_for('main.index') }}" class="{% if request.endpoint == 'main.index' %}active{% endif %}">Home</a></li>
+        <li><a href="{{ url_for('main.password_checker') }}" class="{% if request.endpoint == 'main.password_checker' %}active{% endif %}">Password Checker</a></li>
+        <li><a href="{{ url_for('main.phishing_detector') }}" class="{% if request.endpoint == 'main.phishing_detector' %}active{% endif %}">Phishing Detector</a></li>
+        <li><a href="{{ url_for('main.safety_tips') }}" class="{% if request.endpoint == 'main.safety_tips' %}active{% endif %}">Safety Tips</a></li>
+        <li><a href="{{ url_for('main.about') }}" class="{% if request.endpoint == 'main.about' %}active{% endif %}">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand-text">Cyber<span>Shield</span></div>
+        <p class="footer-desc">
+          Privacy-first Password Strength Checker &amp; Static Phishing URL Detector.
+          Built as a BCA Final-Year Academic Project (2026–2027).
+        </p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul class="footer-links">
+          <li><a href="{{ url_for('main.password_checker') }}">Password Strength Checker</a></li>
+          <li><a href="{{ url_for('main.phishing_detector') }}">Phishing URL Detector</a></li>
+          <li><a href="{{ url_for('main.safety_tips') }}">Cybersecurity Safety Tips</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Academic Info</h4>
+        <p class="footer-meta">
+          D.M.S. Mandal's College of Computer Applications<br>
+          Guide: Prof. Prashant P. Redekar<br>
+          Team: Meera Halashikar, Manali Nevgeri, Sadhana Hiroji
+        </p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>No passwords are stored or logged. Submitted URLs are never fetched externally.</span>
+      <span>&copy; 2026–2027 CyberShield BCA Project</span>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

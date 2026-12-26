@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}CyberShield — Password Strength Checker &amp; Phishing URL Detector{% endblock %}
+
+{% block content %}
+<section class="hero container">
+  <div class="hero-badge">
+    <span class="pulse-dot"></span>
+    Privacy-First Local Security Analysis
+  </div>
+  <h1 class="hero-title">
+    Defend Against Weak Credentials &amp;
+    <span class="gradient-text">Phishing Links</span>
+  </h1>
+  <p class="hero-subtitle">
+    CyberShield analyzes password strength and inspects suspicious URLs statically in real time—without
+    storing passwords, logging sensitive inputs, or visiting dangerous websites.
+  </p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="{{ url_for('main.password_checker') }}">
+      Check Password Strength
+    </a>
+    <a class="btn btn-secondary" href="{{ url_for('main.phishing_detector') }}">
+      Analyze Suspicious URL
+    </a>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="feature-grid">
+    <article class="glass-card feature-card">
+      <div class="icon-box cyan">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+      </div>
+      <h2>Password Strength Checker</h2>
+      <p>
+        Real-time 0–100 scoring, Weak/Medium/Strong classification, character diversity checklist,
+        common-password &amp; pattern detection, and actionable improvement suggestions.
+      </p>
+      <ul class="mini-list">
+        <li>Evaluated strictly in memory</li>
+        <li>Never stored, logged, or cached</li>
+        <li>Clear heuristic limitation notes</li>
+      </ul>
+      <a class="card-link" href="{{ url_for('main.password_checker') }}">Open Password Checker &rarr;</a>
+    </article>
+
+    <article class="glass-card feature-card">
+      <div class="icon-box blue">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+        </svg>
+      </div>
+      <h2>Phishing URL Detector</h2>
+      <p>
+        Static Python analysis inspecting IP hostnames, excessive length, subdomains, shorteners,
+        deceptive brand patterns, suspicious keywords, encoding, and HTTPS usage.
+      </p>
+      <ul class="mini-list">
+        <li>Zero external network requests (SSRF-safe)</li>
+        <li>Explains every detected risk indicator</li>
+        <li>Never guarantees a URL is 100% safe</li>
+      </ul>
+      <a class="card-link" href="{{ url_for('main.phishing_detector') }}">Open Phishing Detector &rarr;</a>
+    </article>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-header">
+    <h2>How It Works</h2>
+    <p>Transparent, rule-based security analysis in three simple steps.</p>
+  </div>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">01</div>
+      <h3>Provide Input</h3>
+      <p>Type a password or paste a suspicious URL string into the local analysis interface.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">02</div>
+      <h3>Static Heuristic Engine</h3>
+      <p>Python evaluates structure, patterns, and risk indicators using standard libraries—never calling external sites.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">03</div>
+      <h3>Actionable Report</h3>
+      <p>Review your 0–100 score, verdict badge, detailed explanations, and recommended next steps.</p>
+    </div>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="glass-card awareness-banner">
+    <div>
+      <h2>Stay One Step Ahead of Social Engineering</h2>
+      <p>
+        Tools help identify common red flags, but informed habits are your strongest defense.
+        Learn how to spot phishing emails, understand HTTPS misconceptions, and protect accounts with MFA.
+      </p>
+    </div>
+    <a class="btn btn-secondary" href="{{ url_for('main.safety_tips') }}">Read Safety Tips</a>
+  </div>
+</section>
+{% endblock %}

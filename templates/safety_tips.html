@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Cybersecurity Safety Tips — CyberShield{% endblock %}
+
+{% block content %}
+<section class="container page-section">
+  <div class="section-header left">
+    <h1>Cybersecurity Safety Tips</h1>
+    <p>Practical habits to protect your accounts, devices, and personal data from everyday threats.</p>
+  </div>
+
+  <div class="tips-grid">
+    <article class="glass-card tip-card">
+      <h2>1. Strong Password Practices</h2>
+      <p>Use long, unique passphrases (12–16+ characters) combining unrelated words, numbers, and symbols. Avoid birth years, names, and keyboard walks like <code>qwerty</code>.</p>
+    </article>
+
+    <article class="glass-card tip-card">
+      <h2>2. Multi-Factor Authentication (MFA)</h2>
+      <p>Enable MFA on email, banking, and social accounts. Even if a password is stolen, a second factor such as an authenticator app or hardware key blocks unauthorized login.</p>
+    </article>
+
+    <article class="glass-card tip-card">
+      <h2>3. Password Reuse Risks</h2>
+      <p>Reusing one password across multiple websites causes credential-stuffing attacks: a breach on a minor site can expose your primary email or banking account. Use a reputable password manager.</p>
+    </article>
+
+    <article class="glass-card tip-card">
+      <h2>4. Spotting Phishing Emails</h2>
+      <p>Watch for urgent threats ("account suspended"), generic greetings, mismatched sender domains, unexpected prize claims, and requests to enter credentials via an embedded link.</p>
+    </article>
+
+    <article class="glass-card tip-card">
+      <h2>5. Identifying Suspicious Domains</h2>
+      <p>Always read the domain right before the first single slash (<code>/</code>). In <code>login.bank.example.xyz/verify</code>, the real domain is <code>example.xyz</code>—not <code>bank</code>.</p>
+    </article>
+
+    <article class="glass-card tip-card">
+      <h2>6. Safe Browsing Habits</h2>
+      <p>Bookmark critical websites like banking portals instead of clicking links in emails or SMS messages. Keep your browser and operating system updated.</p>
+    </article>
+
+    <article class="glass-card tip-card">
+      <h2>7. HTTPS Misconceptions</h2>
+      <p>The padlock icon (<code>https://</code>) only means traffic between you and the server is encrypted. Phishing sites routinely obtain free HTTPS certificates—encryption does not prove legitimacy.</p>
+    </article>
+
+    <article class="glass-card tip-card">
+      <h2>8. Avoiding Suspicious Attachments</h2>
+      <p>Do not open unexpected archives, executable files, or macro-enabled documents from unknown senders. Confirm with the sender using a separate trusted channel first.</p>
+    </article>
+  </div>
+</section>
+{% endblock %}

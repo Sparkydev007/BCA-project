@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Phishing URL Detector — CyberShield{% endblock %}
+
+{% block content %}
+<section class="container page-section">
+  <div class="section-header left">
+    <h1>Phishing URL Detector</h1>
+    <p>Statically inspect suspicious links for phishing indicators using Python string and URL analysis.</p>
+  </div>
+
+  <div class="privacy-pill">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="10"/>
+      <line x1="12" y1="8" x2="12" y2="12"/>
+      <line x1="12" y1="16" x2="12.01" y2="16"/>
+    </svg>
+    Safety rule: CyberShield NEVER opens, fetches, pings, or resolves any submitted URL.
+  </div>
+
+  <div class="glass-card url-input-card">
+    <form id="phishingForm" novalidate>
+      <label for="urlInput" class="field-label">Paste a URL to inspect (string only)</label>
+      <div class="input-group">
+        <input
+          type="text"
+          id="urlInput"
+          name="url"
+          class="text-input"
+          placeholder="e.g., https://example.com or http://192.168.1.1/login-verify"
+          spellcheck="false"
+          autocomplete="off"
+        >
+        <button type="submit" id="analyzeUrlBtn" class="btn btn-primary">Analyze URL</button>
+        <button type="button" id="clearUrlBtn" class="btn btn-ghost">Clear</button>
+      </div>
+    </form>
+    <div id="urlError" class="alert alert-error hidden" role="alert"></div>
+  </div>
+
+  <div id="urlResultSection" class="tool-grid hidden">
+    <div class="glass-card tool-panel">
+      <div class="meter-meta">
+        <span id="urlVerdictBadge" class="status-badge neutral">—</span>
+        <span id="urlRiskScoreText" class="score-value">0 / 100</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="urlRiskFill"></div>
+      </div>
+
+      <dl class="meta-dl">
+        <div>
+          <dt>Hostname</dt>
+          <dd id="urlHostname">—</dd>
+        </div>
+        <div>
+          <dt>Scheme</dt>
+          <dd id="urlScheme">—</dd>
+        </div>
+        <div>
+          <dt>HTTPS Present</dt>
+          <dd id="urlHttps">—</dd>
+        </div>
+      </dl>
+
+      <div class="feedback-block">
+        <h3>Recommended Action</h3>
+        <p id="urlRecommendation" class="recommendation-text"></p>
+      </div>
+
+      <p class="disclaimer-note" id="urlDisclaimer"></p>
+    </div>
+
+    <div class="glass-card tool-panel">
+      <h2 class="panel-title">Detected Indicators</h2>
+      <div id="indicatorsContainer" class="indicators-list"></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/phishing.js') }}"></script>
+{% endblock %}
