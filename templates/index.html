@@ -2,67 +2,103 @@
 {% block title %}CyberShield — Password Strength Checker &amp; Phishing URL Detector{% endblock %}
 
 {% block content %}
-<section class="hero container">
-  <div class="hero-badge">
-    <span class="pulse-dot"></span>
-    Privacy-First Local Security Analysis
+<section class="container hero-split">
+  <div>
+    <div class="hero-eyebrow">Local-only security toolkit</div>
+    <h1 class="hero-title">Check passwords and links before they cost you.</h1>
+    <p class="hero-subtitle">
+      CyberShield evaluates password strength in memory and inspects suspicious URLs statically—with zero
+      logging, zero storage, and zero external requests.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{{ url_for('main.password_checker') }}">Check a password</a>
+      <a class="hero-link" href="{{ url_for('main.phishing_detector') }}">Analyze a URL &rarr;</a>
+    </div>
+    <div class="hero-proof">
+      <span>0 bytes stored</span>
+      <span>14 URL checks</span>
+      <span>SSRF-safe</span>
+      <span>32 pytest checks</span>
+    </div>
   </div>
-  <h1 class="hero-title">
-    Defend Against Weak Credentials &amp;
-    <span class="gradient-text">Phishing Links</span>
-  </h1>
-  <p class="hero-subtitle">
-    CyberShield analyzes password strength and inspects suspicious URLs statically in real time—without
-    storing passwords, logging sensitive inputs, or visiting dangerous websites.
-  </p>
-  <div class="hero-actions">
-    <a class="btn btn-primary" href="{{ url_for('main.password_checker') }}">
-      Check Password Strength
-    </a>
-    <a class="btn btn-secondary" href="{{ url_for('main.phishing_detector') }}">
-      Analyze Suspicious URL
-    </a>
+
+  <div class="preview-frame" aria-label="Sample analysis preview">
+    <div class="preview-topbar">
+      <div class="preview-dots"><i></i><i></i><i></i></div>
+      <span>cybershield / local-analysis</span>
+    </div>
+    <div class="preview-body">
+      <div class="preview-card">
+        <div class="preview-row">
+          <span class="preview-label">Password Score</span>
+          <span class="status-badge safe">Strong</span>
+        </div>
+        <div class="preview-value">92 / 100 &middot; 18 chars &middot; 118.4 bits</div>
+        <div class="preview-bar"><span class="fill-safe"></span></div>
+        <div class="preview-meta">
+          <span>Upper &middot; Lower &middot; Digit &middot; Symbol</span>
+          <span>No common pattern</span>
+        </div>
+      </div>
+
+      <div class="preview-card">
+        <div class="preview-row">
+          <span class="preview-label">URL Inspection</span>
+          <span class="status-badge danger">Potentially Phishing</span>
+        </div>
+        <div class="preview-value">http://192.168.1.5/login-verify</div>
+        <div class="preview-bar"><span class="fill-danger"></span></div>
+        <div class="preview-meta">
+          <span>IP host &middot; No HTTPS &middot; Keywords</span>
+          <span>0 network calls</span>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
 <section class="container section">
+  <div class="section-header left">
+    <h2>Two tools, zero telemetry</h2>
+    <p>Everything runs on your own machine with Python standard libraries and Flask.</p>
+  </div>
   <div class="feature-grid">
     <article class="glass-card feature-card">
-      <div class="icon-box cyan">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <div class="icon-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
           <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
           <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
         </svg>
       </div>
       <h2>Password Strength Checker</h2>
       <p>
-        Real-time 0–100 scoring, Weak/Medium/Strong classification, character diversity checklist,
-        common-password &amp; pattern detection, and actionable improvement suggestions.
+        Scores passwords from 0–100 using length, character diversity, entropy estimates, and common
+        pattern detection with instant feedback.
       </p>
       <ul class="mini-list">
-        <li>Evaluated strictly in memory</li>
-        <li>Never stored, logged, or cached</li>
-        <li>Clear heuristic limitation notes</li>
+        <li>Evaluated in memory and immediately discarded</li>
+        <li>Detects keyboard walks, sequences, and repeats</li>
+        <li>Clear heuristic limitation disclosure</li>
       </ul>
       <a class="card-link" href="{{ url_for('main.password_checker') }}">Open Password Checker &rarr;</a>
     </article>
 
     <article class="glass-card feature-card">
-      <div class="icon-box blue">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <div class="icon-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
           <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
           <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
         </svg>
       </div>
       <h2>Phishing URL Detector</h2>
       <p>
-        Static Python analysis inspecting IP hostnames, excessive length, subdomains, shorteners,
-        deceptive brand patterns, suspicious keywords, encoding, and HTTPS usage.
+        Parses raw URL strings with <code>urllib.parse</code> and <code>ipaddress</code> to surface
+        impersonation, obfuscation, and structural risks.
       </p>
       <ul class="mini-list">
-        <li>Zero external network requests (SSRF-safe)</li>
-        <li>Explains every detected risk indicator</li>
-        <li>Never guarantees a URL is 100% safe</li>
+        <li>Never opens, fetches, or pings submitted URLs</li>
+        <li>Explains every flagged indicator and risk weight</li>
+        <li>Never claims a URL is guaranteed safe</li>
       </ul>
       <a class="card-link" href="{{ url_for('main.phishing_detector') }}">Open Phishing Detector &rarr;</a>
     </article>
@@ -70,25 +106,24 @@
 </section>
 
 <section class="container section">
-  <div class="section-header">
-    <h2>How It Works</h2>
-    <p>Transparent, rule-based security analysis in three simple steps.</p>
+  <div class="section-header left">
+    <h2>How analysis works</h2>
   </div>
   <div class="steps-grid">
     <div class="step-card">
-      <div class="step-num">01</div>
-      <h3>Provide Input</h3>
-      <p>Type a password or paste a suspicious URL string into the local analysis interface.</p>
+      <div class="step-num">01 / INPUT</div>
+      <h3>Local submission</h3>
+      <p>Type a sample password or paste a suspicious URL. Requests stay on <code>127.0.0.1</code> with CSRF protection.</p>
     </div>
     <div class="step-card">
-      <div class="step-num">02</div>
-      <h3>Static Heuristic Engine</h3>
-      <p>Python evaluates structure, patterns, and risk indicators using standard libraries—never calling external sites.</p>
+      <div class="step-num">02 / INSPECT</div>
+      <h3>Deterministic rules</h3>
+      <p>Python inspects patterns, character pools, hostnames, ports, and encoding without touching the network.</p>
     </div>
     <div class="step-card">
-      <div class="step-num">03</div>
-      <h3>Actionable Report</h3>
-      <p>Review your 0–100 score, verdict badge, detailed explanations, and recommended next steps.</p>
+      <div class="step-num">03 / ACT</div>
+      <h3>Explainable report</h3>
+      <p>Review the 0–100 score, verdict badge, indicator list, and clear recommendation for your next step.</p>
     </div>
   </div>
 </section>
@@ -96,13 +131,13 @@
 <section class="container section">
   <div class="glass-card awareness-banner">
     <div>
-      <h2>Stay One Step Ahead of Social Engineering</h2>
+      <h2>Security awareness matters more than any score</h2>
       <p>
-        Tools help identify common red flags, but informed habits are your strongest defense.
-        Learn how to spot phishing emails, understand HTTPS misconceptions, and protect accounts with MFA.
+        Learn how to spot misleading domains, why HTTPS does not prove legitimacy, and how MFA stops
+        stolen passwords from taking over accounts.
       </p>
     </div>
-    <a class="btn btn-secondary" href="{{ url_for('main.safety_tips') }}">Read Safety Tips</a>
+    <a class="btn btn-secondary" href="{{ url_for('main.safety_tips') }}">Read safety tips</a>
   </div>
 </section>
 {% endblock %}
