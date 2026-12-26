@@ -8,6 +8,8 @@
   const input = document.getElementById("passwordInput");
   const toggleBtn = document.getElementById("togglePasswordBtn");
   const resetBtn = document.getElementById("resetPasswordBtn");
+  const generateBtn = document.getElementById("generatePasswordBtn");
+  const copyBtn = document.getElementById("copyPasswordBtn");
   const submitBtn = form ? form.querySelector('button[type="submit"]') : null;
   const strengthBadge = document.getElementById("strengthBadge");
   const scoreText = document.getElementById("scoreText");
@@ -165,6 +167,62 @@
     toggleBtn.textContent = showing ? "Show" : "Hide";
     toggleBtn.setAttribute("aria-label", showing ? "Show password" : "Hide password");
   });
+
+  function generateStrongPassword() {
+    const upper = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+    const lower = "abcdefghijkmnopqrstuvwxyz";
+    const digits = "23456789";
+    const symbols = "!@#$%^&*_-+=";
+    const all = upper + lower + digits + symbols;
+    const chars = [
+      upper[cryptoRandomInt(upper.length)],
+      lower[cryptoRandomInt(lower.length)],
+      digits[cryptoRandomInt(digits.length)],
+      symbols[cryptoRandomInt(symbols.length)]
+    ];
+    for (let i = chars.length; i < 16; i++) {
+      chars.push(all[cryptoRandomInt(all.length)]);
+    }
+    for (let i = chars.length - 1; i > 0; i--) {
+      const j = cryptoRandomInt(i + 1);
+      const tmp = chars[i];
+      chars[i] = chars[j];
+      chars[j] = tmp;
+    }
+    input.value = chars.join("");
+    input.type = "text";
+    toggleBtn.textContent = "Hide";
+    toggleBtn.setAttribute("aria-label", "Hide password");
+    checkPassword();
+  }
+
+  function cryptoRandomInt(max) {
+    const buf = new Uint32Array(1);
+    window.crypto.getRandomValues(buf);
+    return buf[0] % max;
+  }
+
+  if (generateBtn) {
+    generateBtn.addEventListener("click", generateStrongPassword);
+  }
+
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async function () {
+      if (!input.value) {
+        setError("Nothing to copy yet. Enter or generate a password first.");
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(input.value);
+        copyBtn.textContent = "Copied ✓";
+        setTimeout(function () {
+          copyBtn.textContent = "Copy";
+        }, 1200);
+      } catch (_err) {
+        setError("Clipboard permission denied. You can copy manually.");
+      }
+    });
+  }
 
   resetBtn.addEventListener("click", resetAll);
 })();

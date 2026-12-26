@@ -33,6 +33,13 @@
         <button type="submit" id="analyzeUrlBtn" class="btn btn-primary">Analyze URL</button>
         <button type="button" id="clearUrlBtn" class="btn btn-ghost">Clear</button>
       </div>
+      <div class="sample-row" aria-label="Try sample URLs">
+        <span class="sample-label">Try sample:</span>
+        <button type="button" class="sample-chip" data-sample="https://example.com">Safe HTTPS</button>
+        <button type="button" class="sample-chip" data-sample="http://192.168.1.5/login-verify">IP + Login</button>
+        <button type="button" class="sample-chip" data-sample="http://a.b.c.d.evil-site.xyz/signin">Subdomains</button>
+        <button type="button" class="sample-chip" data-sample="https://bit.ly/3xYzAbC">Shortener</button>
+      </div>
     </form>
     <div id="urlError" class="alert alert-error hidden" role="alert"></div>
   </div>

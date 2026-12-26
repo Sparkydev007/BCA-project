@@ -139,6 +139,13 @@
     }
   });
 
+  document.querySelectorAll(".sample-chip[data-sample]").forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      input.value = chip.getAttribute("data-sample") || "";
+      form.dispatchEvent(new Event("submit", { cancelable: true }));
+    });
+  });
+
   clearBtn.addEventListener("click", function () {
     input.value = "";
     setError("");
