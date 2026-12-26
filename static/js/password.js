@@ -8,6 +8,7 @@
   const input = document.getElementById("passwordInput");
   const toggleBtn = document.getElementById("togglePasswordBtn");
   const resetBtn = document.getElementById("resetPasswordBtn");
+  const submitBtn = form ? form.querySelector('button[type="submit"]') : null;
   const strengthBadge = document.getElementById("strengthBadge");
   const scoreText = document.getElementById("scoreText");
   const progressFill = document.getElementById("progressFill");
@@ -137,9 +138,25 @@
     debounceTimer = setTimeout(checkPassword, 120);
   });
 
-  form.addEventListener("submit", function (event) {
+  form.addEventListener("submit", async function (event) {
     event.preventDefault();
-    checkPassword();
+    if (!input.value) {
+      setError("Please enter a password to analyze.");
+      input.focus();
+      return;
+    }
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Analyzing...";
+    }
+    await checkPassword();
+    if (submitBtn) {
+      submitBtn.textContent = "Analyzed ✓";
+      setTimeout(function () {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Analyze Now";
+      }, 1200);
+    }
   });
 
   toggleBtn.addEventListener("click", function () {
